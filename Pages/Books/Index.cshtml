@@ -1,0 +1,43 @@
+@page
+@model Books_Management_System.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Books Management";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Books List</h2>
+    <a class="btn btn-primary" asp-page="Create">Add New Book</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Id</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Description</th>
+            <th>Publisher</th>
+            <th>Status</th>
+            <th>Category</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td>@book.title</td>
+                <td>@book.author</td>
+                <td>@book.description</td>
+                <td>@book.publisher</td>
+                <td>@book.status</td>
+                <td>@book.category</td>
+                <td>
+                    <a class="btn btn-sm btn-warning" asp-page="Edit" asp-route-id="@book.Id">Edit</a>
+                    <a class="btn btn-sm btn-danger" asp-page="Delete" asp-route-id="@book.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
